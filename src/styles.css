@@ -41,10 +41,12 @@ h3 { font-size: 1.4rem; }
 
 /* header */
 .bar { display: flex; align-items: center; justify-content: space-between; min-height: 82px; }
-.brand { display: inline-flex; align-items: center; gap: 12px; }
-.brand .mark { width: 46px; height: 46px; }
+.bar > a:first-child { display: inline-flex; align-items: center; line-height: 0; }
+.brand { display: inline-flex; align-items: center; gap: 12px; line-height: 1; }
+.brand .mark { display: block; flex: none; width: 46px; height: 46px; }
+.brand > span { display: flex; flex-direction: column; justify-content: center; }
 .brand b { display: block; font: 700 1.55rem/1 var(--body); letter-spacing: -.02em; color: #fff; }
-.brand small { display: block; font-size: .68rem; line-height: 1.1; letter-spacing: .12em; margin-top: 5px; color: var(--gold-light); white-space: nowrap; }
+.brand small { display: block; font-size: .68rem; line-height: 1.1; letter-spacing: .12em; margin-top: 4px; color: var(--gold-light); white-space: nowrap; }
 
 /* hero */
 .hero { background: radial-gradient(70% 80% at 72% 45%, #062c85 0%, #00164a 45%, var(--navy-deep) 100%); color: #fff; }
