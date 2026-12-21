@@ -102,9 +102,7 @@ export const faqs = [
 // set `file` (e.g. 'certificates/iec.jpg') and `number`. DELETE the ones you do not hold.
 export const certificates = [
   { id: 'iec', name: 'Import Export Code', short: 'IEC', issuer: 'Directorate General of Foreign Trade', about: 'The basic code an Indian business needs to export.', file: '', number: '' },
-  { id: 'gst', name: 'GST registration', short: 'GST', issuer: 'Goods and Services Tax Department', about: 'Tax registration used on invoices and export filings.', file: '', number: '' },
   { id: 'udyam', name: 'Udyam registration', short: 'MSME', issuer: 'Ministry of MSME', about: 'Registration as a micro, small or medium enterprise.', file: '', number: '' },
   { id: 'fssai', name: 'FSSAI licence', short: 'FSSAI', issuer: 'Food Safety and Standards Authority of India', about: 'Licence for handling and exporting food products.', file: '', number: '' },
-  { id: 'spices', name: 'Spice exporter registration', short: 'CRES', issuer: 'Spices Board India', about: 'Registration required to export spices.', file: '', number: '' },
   { id: 'apeda', name: 'APEDA membership', short: 'RCMC', issuer: 'Agricultural and Processed Food Products Export Development Authority', about: 'For exporting scheduled farm and processed food products.', file: '', number: '' },
 ]

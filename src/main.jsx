@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useEffect, useLayoutEffect } from 'react'
 import ReactDOM from 'react-dom/client'
 import { HashRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
 import '@fontsource/marcellus/latin-400.css'
 import '@fontsource-variable/hanken-grotesk/wght.css'
 import './styles.css'
@@ -69,6 +70,7 @@ function App() {
         </Suspense>
       </main>
       <Footer />
+      <Analytics route={pathname} path={pathname} />
     </>
   )
 }
