@@ -4,7 +4,7 @@ export const company = {
   email: 'info@kethartiventures.com',
   phone: '+91 99981 30623',
   whatsapp: '919998130623',
-  address: ['At Sedrasan, Palanpur', 'Gujarat 385520', 'India'],
+  address: ['At Sedrasan, Palanpur, B.K', 'Gujarat 385520', 'India'],
   hours: 'Monday to Saturday, 10:00 to 18:30 IST',
   // TODO: add real Instagram and LinkedIn profile URLs when ready.
   social: {

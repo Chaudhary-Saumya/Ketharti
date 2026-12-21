@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { company, categories } from '../data/site.js'
 import Wordmark from './Wordmark.jsx'
-import { Brand } from './Mark.jsx'
+import FooterMark from './FooterMark.jsx'
 import SocialLinks from './SocialLinks.jsx'
 
 export default function Footer() {
@@ -13,9 +13,8 @@ export default function Footer() {
       </div>
       <div className="wrap footer-cols">
         <div>
-          <Brand />
+          <FooterMark />
           <p>Exporters of Indian goods, from packing material to farm produce.</p>
-          <SocialLinks variant="icons" heading="Follow us" />
         </div>
         <div>
           <h3>Products</h3>
@@ -33,6 +32,7 @@ export default function Footer() {
           <a href={`mailto:${company.email}`}>{company.email}</a>
           <a href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phone}</a>
           <address>{company.address.map((l) => <span key={l}>{l}</span>)}</address>
+          <SocialLinks variant="icons" heading="Follow us" />
         </div>
       </div>
       <Wordmark />
