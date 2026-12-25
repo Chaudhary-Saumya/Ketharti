@@ -13,6 +13,12 @@ const pillars = [
   ['03', 'Our Philosophy', 'Trust before transactions. Relationships before profits. Growth through consistency.'],
 ]
 
+const ways = [
+  ['Imports', 'Sourcing raw materials into growing industries.'],
+  ['Exports', 'Supplying verified Indian commodities to international destinations.'],
+  ['Strategic procurement', 'For B2B buyers, manufacturers and distributors.'],
+]
+
 const values = [
   ['What you approve is what ships', 'The sample you sign off is the reference for production and inspection.'],
   ['Plain terms in writing', 'Price, packing, payment terms and delivery basis are stated in the quotation.'],
@@ -43,13 +49,25 @@ export default function About() {
     <>
       <PageHead image="wheat" title="About Ketharti Ventures Pvt. Ltd." text="An export house based in India, working with makers, processors and growers." />
       <section className="section">
-        <div className="wrap split">
+        <div className="wrap split about-split">
           <figure><img src={img('basket')} alt="Coiled basket weave" /></figure>
           <div>
             <h2>We stand between the source and your warehouse.</h2>
-            <p>Buying from India often means dealing with many small suppliers, each with their own way of packing, pricing and replying. Ketharti Ventures Pvt. Ltd. brings them together under one order and one standard.</p>
-            <p>We work across five categories that travel well together: packaging, spices and vegetables, agriculture products, biodegradable products, and handicrafts.</p>
+            <p>Ketharti Ventures Private Limited is an India-based international trading and sourcing enterprise delivering verified supply chains across industrial, agricultural, and multi-commodity markets.</p>
+            <p>We bring vetted makers, processors, and growers together under one order and one quality standard—spanning packaging, spices and vegetables, agriculture products, biodegradable products, and handicrafts.</p>
           </div>
+        </div>
+      </section>
+      <section className="section stone" aria-labelledby="who-title">
+        <div className="wrap who">
+          <h2 id="who-title">Who We Are</h2>
+          <div>
+            <p className="who-lead">International commerce depends on precision—getting the right specification, from the right origin, on schedule, without friction. Ketharti Ventures operates at that intersection.</p>
+            <p>Headquartered in India and serving partners worldwide, we execute two-way imports, exports, and strategic procurement for B2B buyers, manufacturers, and distributors. Whether sourcing raw materials into growing industries or supplying verified Indian commodities to international destinations, we bring institutional discipline and straightforward accountability to every transaction.</p>
+          </div>
+          <ul className="who-ways">
+            {ways.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}
+          </ul>
         </div>
       </section>
       <div className="wrap counts">

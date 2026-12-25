@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { company, categories } from '../data/site.js'
+import { Brand } from './Mark.jsx'
 import Wordmark from './Wordmark.jsx'
 import FooterMark from './FooterMark.jsx'
 import SocialLinks from './SocialLinks.jsx'
@@ -13,8 +14,8 @@ export default function Footer() {
       </div>
       <div className="wrap footer-cols">
         <div>
-          <FooterMark />
-          <p>Exporters of Indian goods, from packing material to farm produce.</p>
+          <Link to="/" className="footer-brand-link" aria-label={`${company.name}, home`}><Brand /></Link>
+          <p>Born from Roots. Built for the World.</p>
         </div>
         <div>
           <h3>Products</h3>
@@ -35,7 +36,10 @@ export default function Footer() {
           <SocialLinks variant="icons" heading="Follow us" />
         </div>
       </div>
-      <Wordmark />
+      <div className="wrap footer-emblem">
+        <FooterMark />
+        <Wordmark />
+      </div>
       <div className="wrap footer-base">
         <span>© {new Date().getFullYear()} {company.name} All rights reserved.</span>
         <span className="footer-credit">

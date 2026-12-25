@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { categories, img } from '../data/site.js'
 
-const picks = ['cardamom', 'brass', 'areca', 'blockprint', 'turmeric', 'jute']
+const picks = ['cardamom', 'cumin', 'areca', 'millet', 'turmeric', 'jute']
 const all = categories.flatMap((c) => c.products.map((p) => ({ ...p, line: c.id })))
 
 // Expanding panels: a row on desktop, a tap-to-open stack on phones.

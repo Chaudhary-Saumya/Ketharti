@@ -15,7 +15,7 @@ export const company = {
 }
 
 // Images: files in public/img. To use a real photo, drop it there and change the name.
-export const img = (name) => window.__IMG?.[name] ?? `${import.meta.env.BASE_URL}img/${name}.jpg?v=5`
+export const img = (name) => window.__IMG?.[name] ?? `${import.meta.env.BASE_URL}img/${name}.jpg?v=6`
 
 // Order matters: each category lights one arm of the logo mark.
 export const categories = [

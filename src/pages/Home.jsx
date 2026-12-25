@@ -53,7 +53,7 @@ export default function Home() {
           <p>Packaging goods, spices, agriculture products, biodegradable products and handicrafts, sourced and shipped for importers and wholesalers.</p>
           <div className="actions"><Btn to="/products" kind="btn-gold">Explore products</Btn><Btn to="/contact" kind="btn-line">Talk to our export desk</Btn></div>
         </div>
-        <p className="hero-second">From the maker’s hand to your port.</p>
+        <p className="hero-second">Born from Roots. Built for the World.</p>
         <nav className="hero-lines" aria-label="Product lines">
           <h2>Five categories. One destination.</h2>
           {categories.map((c, i) => (

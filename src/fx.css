@@ -152,8 +152,8 @@
 .panels .on > div { opacity: 1; translate: none; transition: .6s .35s; }
 .panels h3 { font-size: 2rem; } .showcase .panels p { margin-top: 6px; } .panels .btn { margin-top: 16px; min-height: 46px; }
 /* footer name */
-.footer-word { display: flex; justify-content: center; font: 400 21vw/1.05 var(--display); touch-action: pan-y; user-select: none; cursor: default; }
-.footer-word span { color: transparent; -webkit-text-stroke: 1px rgba(236,202,116,.45); background: linear-gradient(160deg, #fff3c4, #c9983f 55%, #ecca74); -webkit-background-clip: text; background-clip: text; transition: color .3s, -webkit-text-stroke-color .3s, filter .3s; }
+.footer-word { display: flex; justify-content: flex-end; gap: .02em; font: 700 clamp(2.55rem, 15.2vw, 13.6rem)/1 'Poppins', var(--body); letter-spacing: 0; touch-action: pan-y; user-select: none; cursor: default; }
+.footer-word span { display: inline-block; padding-inline: .015em; color: transparent; -webkit-text-stroke: 1.5px rgba(236,202,116,.45); background: linear-gradient(160deg, #fff3c4, #c9983f 55%, #ecca74); -webkit-background-clip: text; background-clip: text; transition: color .3s, -webkit-text-stroke-color .3s, filter .3s; }
 .footer-word span.near { color: rgba(236,202,116,.28); }
 .footer-word span.lit { color: transparent; -webkit-text-fill-color: transparent; background-image: linear-gradient(160deg, #fff3c4, #c9983f 55%, #ecca74); filter: drop-shadow(0 10px 26px rgba(236,202,116,.45)); -webkit-text-stroke-color: transparent; }
 .footer-word span:not(.lit) { background-image: none; }

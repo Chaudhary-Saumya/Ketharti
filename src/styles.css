@@ -45,7 +45,7 @@ h3 { font-size: 1.4rem; }
 .brand { display: inline-flex; align-items: center; gap: 12px; line-height: 1; }
 .brand .mark { display: block; flex: none; width: 46px; height: 46px; }
 .brand > span { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
-.brand b { display: block; font: 700 1.62rem/1 var(--body); letter-spacing: .02em; color: #fff; }
+.brand b { display: block; font: 700 1.55rem/1 'Poppins', var(--body); letter-spacing: 0; color: #fff; }
 .brand small { display: block; font-size: .61rem; line-height: 1.15; letter-spacing: .06em; margin-top: 4px; color: var(--gold-light); white-space: nowrap; }
 
 /* hero */
@@ -144,6 +144,18 @@ h3 { font-size: 1.4rem; }
 .values div { border-top: 1px solid var(--gold); padding-top: 22px; }
 .values p { margin-top: 12px; color: #c8cfe2; }
 
+/* about: who we are */
+.who { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px clamp(24px, 6vw, 96px); align-items: start; }
+.who h2 { padding-top: 20px; border-top: 2px solid var(--gold); justify-self: start; }
+.who p { max-width: 62ch; color: var(--muted); }
+.who p + p { margin-top: 22px; }
+.who .who-lead { font: 400 clamp(1.35rem, 2.2vw, 1.75rem)/1.45 var(--display); max-width: 40ch; color: var(--navy); }
+.who-ways { grid-column: 1 / -1; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 8px; }
+.who-ways li { border-top: 1px solid var(--gold); padding-top: 20px; }
+.who .who-ways p { margin-top: 8px; font-size: .96rem; }
+
+.stone + .counts { padding-top: clamp(60px, 8vw, 112px); }
+
 /* contact */
 .contact { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(36px, 6vw, 88px); align-items: start; }
 .contact form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
@@ -163,9 +175,11 @@ h3 { font-size: 1.4rem; }
 .footer { background: var(--navy-deep); color: #c3cadd; font-size: .95rem; }
 .footer-cta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; padding-block: 72px; }
 .footer h2 { color: #fff; }
-.footer-cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 36px; padding-block: 56px; border-top: 1px solid rgba(236, 202, 116, .25); }
+.footer-cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 36px; padding-block: 48px 18px; border-top: 1px solid rgba(236, 202, 116, .25); }
 .footer-cols > div { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
-.footer-mark-btn { position: relative; display: block; width: 180px; height: 180px; margin: -20px 0 0 -20px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.footer-brand-link { display: inline-flex; align-items: center; line-height: 0; }
+.footer-emblem { display: flex; align-items: center; justify-content: space-between; gap: clamp(12px, 2.6vw, 32px); padding-block: clamp(12px, 2.4vw, 30px); }
+.footer-mark-btn { position: relative; display: block; flex: none; width: clamp(82px, 22vw, 270px); height: clamp(82px, 22vw, 270px); margin: 0 calc(-1 * clamp(10px, 3vw, 38px)) 0 calc(-1 * clamp(12px, 3.2vw, 42px)); padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .footer-mark-btn:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; border-radius: 50%; }
 .footer-mark-canvas { display: block; width: 100%; height: 100%; }
 .footer-mark-fallback { width: 116px; height: 116px; margin: 32px; }
@@ -210,7 +224,7 @@ h3 { font-size: 1.4rem; }
 .footer-credit a:hover { color: #fff; border-color: var(--gold-light); }
 
 @media (max-width: 1040px) {
-  .hero-grid, .split, .contact { grid-template-columns: 1fr; }
+  .hero-grid, .split, .contact, .who { grid-template-columns: 1fr; }
   .cards, .cards-3 { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .footer-cols { grid-template-columns: 1fr 1fr; }
@@ -220,7 +234,7 @@ h3 { font-size: 1.4rem; }
   .masonry { columns: 2; }
 }
 @media (max-width: 640px) {
-  .mosaic, .cards, .cards-3, .steps, .values, .contact form, .footer-cols { grid-template-columns: 1fr; }
+  .mosaic, .cards, .cards-3, .steps, .values, .contact form, .footer-cols, .who-ways { grid-template-columns: 1fr; }
   .panel, .panel-agriculture { grid-column: span 1; }
   .masonry { columns: 1; }
   .card figure, .cards-3 figure { aspect-ratio: 4 / 3; }
@@ -228,3 +242,25 @@ h3 { font-size: 1.4rem; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* about image on phones: text first, then a contained, shorter arch */
+@media (max-width: 640px) {
+  .about-split { gap: 32px; }
+  .about-split figure { order: 2; width: 100%; max-width: 440px; margin: 0 auto; overflow: hidden; border-radius: 120px 120px var(--radius) var(--radius); aspect-ratio: 1; }
+  .about-split figure img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 70%; border-radius: inherit; transform: none !important; }
+}
+
+/* about image on laptop and tablet: keep it shorter than the screen */
+@media (min-width: 641px) {
+  .about-split figure { width: 100%; max-width: 490px; justify-self: center; }
+  .about-split figure img { height: clamp(450px, 74vh, 560px); aspect-ratio: auto; object-position: 50% 70%; border-radius: 140px 140px var(--radius) var(--radius); }
+}
+
+/* caption card on the about image */
+.about-split figure { position: relative; }
+.about-split figcaption { position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 14px 18px; background: rgba(0, 11, 40, .9); border-left: 3px solid var(--gold); border-radius: var(--radius); color: #fff; font: 400 1.05rem/1.4 var(--display); }
+.about-split figcaption b { font-weight: 400; color: var(--gold-light); }
+
+/* logo: add at the end of your stylesheet */
+.brand-logo { display: block; width: auto; height: clamp(42px, 3.7vw, 48px); color: #fff; overflow: visible; }
+.brand-logo-full { height: auto; width: min(100%, 320px); }
