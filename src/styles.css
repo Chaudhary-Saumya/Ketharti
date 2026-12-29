@@ -109,7 +109,7 @@ h3 { font-size: 1.4rem; }
 
 /* inner page head */
 .pagehead { position: relative; overflow: hidden; background: var(--navy-deep); color: #fff; padding-block: clamp(56px, 8vw, 104px); }
-.pagehead p { margin-top: 18px; max-width: 54ch; color: #c8cfe2; }
+.pagehead p { margin-top: 16px; max-width: 62ch; color: #c8cfe2; text-wrap: balance; }
 .pagehead .wrap { position: relative; }
 .watermark { position: absolute; width: 440px; height: 440px; right: -60px; top: -90px; opacity: .16; }
 
@@ -166,6 +166,10 @@ h3 { font-size: 1.4rem; }
 .full { grid-column: 1 / -1; }
 .ready { display: flex; flex-wrap: wrap; gap: 12px; }
 .ready p { width: 100%; }
+.ready.ok, .ready.err { padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(201, 152, 63, .45); background: #f8f5ec; }
+.ready.err { border-color: rgba(180, 56, 48, .4); background: #fdf3f2; color: #6e1f1a; }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.btn:disabled { opacity: .68; cursor: wait; }
 .contact aside { background: var(--navy); color: #fff; padding: 36px; border-radius: var(--radius); border-top: 4px solid var(--gold); }
 .contact aside h2 { font-size: 1.8rem; }
 .contact aside dt { margin-top: 24px; font-size: .88rem; color: var(--gold-light); }

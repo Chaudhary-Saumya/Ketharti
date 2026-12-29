@@ -27,7 +27,7 @@
 .header .overlay nav a:hover { color: var(--gold-light); }
 .header .overlay .mail { font: 1rem var(--body); margin-top: 24px; }
 .overlay > img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
-.pagehead { padding-top: clamp(150px, 18vw, 220px); }
+.pagehead { padding-top: 120px; }
 .filters { top: 96px; transition: top .5s; } .nav-hidden .filters { top: env(safe-area-inset-top, 0px); }
 .hero { position: relative; min-height: max(100svh, 680px); display: flex; flex-direction: column; justify-content: center; padding-block: 120px 28px; overflow: hidden; }
 .stage3d { position: absolute; inset: 70px 0 60px 42%; } .stage3d .mark { width: 100%; height: 100%; }
@@ -91,10 +91,17 @@
   .track { min-height: 480px; padding-block: 90px 24px; } .slide span { padding: 60px 28px 22px; } .slide h3 { font-size: 2rem; }
 }
 /* inner pages */
-.pagehead { min-height: min(76svh, 640px); display: flex; align-items: end; isolation: isolate; }
+.pagehead { height: clamp(420px, 60svh, 540px); min-height: clamp(420px, 60svh, 540px); padding: 120px 0 clamp(44px, 5.2vw, 64px); display: flex; align-items: end; isolation: isolate; }
+.pagehead:has(+ .reach) { padding-bottom: clamp(78px, 7.2vw, 96px); }
 .pagehead > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; will-change: transform; }
 .pagehead::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgba(0,11,40,.96) 30%, rgba(0,11,40,.5)); }
-.pagehead .wrap { width: 100%; z-index: 1; } .pagehead h1 { font-size: clamp(3rem, 8vw, 6.5rem); }
+.pagehead .wrap { width: 100%; z-index: 1; }
+.pagehead h1 { font-size: clamp(2.5rem, 6vw, 4.9rem); line-height: 1.06; max-width: 22ch; }
+@media (max-width: 700px) {
+  .pagehead { height: auto; min-height: clamp(320px, 46svh, 400px); padding: 120px 0 44px; }
+  .pagehead:has(+ .reach) { padding-bottom: 76px; }
+  .pagehead h1 { font-size: clamp(2.2rem, 9.5vw, 3.2rem); }
+}
 .banner { position: relative; overflow: hidden; border-radius: 26px; height: 380px; margin-bottom: 40px; color: #fff; display: flex; align-items: end; }
 .banner img { position: absolute; top: -15%; left: 0; width: 100%; height: 130%; max-width: none; object-fit: cover; }
 .banner div { position: relative; width: 100%; padding: 100px 36px 30px; background: linear-gradient(transparent, rgba(0,9,34,.94)); }

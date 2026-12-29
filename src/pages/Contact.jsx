@@ -5,30 +5,122 @@ import Faq from '../components/Faq.jsx'
 import SocialLinks from '../components/SocialLinks.jsx'
 import { categories, company, faqs } from '../data/site.js'
 
-const allProducts = categories.flatMap((c) => c.products.map((p) => p.name))
+const allProducts = [...new Set(categories.flatMap((c) => c.products.map((p) => p.name)))]
+const categoryForProduct = (name) => categories.find((c) => c.products.some((p) => p.name === name))?.id ?? null
+
+function buildLinks(f) {
+  const subject = `Quote request: ${f.product}`
+  const body = [
+    `Name: ${f.name}`, `Company: ${f.company || '-'}`, `Email: ${f.email}`, `Product: ${f.product}`,
+    `Quantity: ${f.quantity || '-'}`, `Destination: ${f.destination || '-'}`, '', f.message,
+  ].join('\n')
+  return {
+    mail: `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+    chat: `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`${subject}\n${body}`)}`,
+  }
+}
 
 export default function Contact() {
   const [params] = useSearchParams()
-  const preset = params.get('product')
-  const [draft, setDraft] = useState(null)
-  const [line, setLine] = useState(null)
-  const select = useRef()
-  const choose = (c) => { setDraft(null); setLine(c.id); select.current.value = c.products[0].name }
+  const preset = params.get('product') || ''
+  const [status, setStatus] = useState('idle') // idle | sending | saved | error | draft
+  const [errorMsg, setErrorMsg] = useState('')
+  const [links, setLinks] = useState(null)
+  const [line, setLine] = useState(() => (preset ? categoryForProduct(preset) : null))
+  const [product, setProduct] = useState(preset)
+  const formRef = useRef()
 
-  // No backend yet: the form builds an email or WhatsApp message.
-  // To send from a server instead, replace this with a fetch() to your API.
-  const submit = (e) => {
+  const activeCategory = categories.find((c) => c.id === line)
+  const productOptions = activeCategory
+    ? activeCategory.products.map((p) => p.name)
+    : allProducts
+
+  const resetNotice = () => {
+    if (status === 'draft' || status === 'error') {
+      setStatus('idle')
+      setErrorMsg('')
+    }
+  }
+
+  const choose = (c) => {
+    resetNotice()
+    if (line === c.id) {
+      setLine(null)
+      setProduct('')
+      return
+    }
+    setLine(c.id)
+    setProduct(c.products[0].name)
+  }
+
+  const sendAnother = () => {
+    setStatus('idle')
+    setLinks(null)
+    setErrorMsg('')
+  }
+
+  const submit = async (e) => {
     e.preventDefault()
-    const f = Object.fromEntries(new FormData(e.target))
-    const subject = `Quote request: ${f.product}`
-    const body = [
-      `Name: ${f.name}`, `Company: ${f.company || '-'}`, `Email: ${f.email}`, `Product: ${f.product}`,
-      `Quantity: ${f.quantity || '-'}`, `Destination: ${f.destination || '-'}`, '', f.message,
-    ].join('\n')
-    setDraft({
-      mail: `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
-      chat: `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`${subject}\n${body}`)}`,
-    })
+    if (status === 'sending') return
+
+    const form = e.currentTarget
+    const f = Object.fromEntries(new FormData(form))
+    const fallbackLinks = buildLinks(f)
+
+    // Silently ignore automated spam bots filling the non-autofillable honeypot trap.
+    if (f._hp_check) {
+      form.reset()
+      setLine(null)
+      setProduct('')
+      setLinks(fallbackLinks)
+      setStatus('saved')
+      return
+    }
+
+    // If the Google Sheet endpoint isn't configured yet, offer email / WhatsApp directly.
+    if (!company.contactEndpoint) {
+      setLinks(fallbackLinks)
+      setStatus('draft')
+      return
+    }
+
+    setStatus('sending')
+    setErrorMsg('')
+
+    try {
+      // text/plain avoids a CORS OPTIONS preflight rejected by Google Apps Script web apps.
+      const res = await fetch(company.contactEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        redirect: 'follow',
+        body: JSON.stringify({
+          name: f.name,
+          company: f.company || '',
+          email: f.email,
+          product: f.product,
+          quantity: f.quantity || '',
+          destination: f.destination || '',
+          message: f.message,
+          website: '',
+        }),
+      })
+
+      let data = null
+      try { data = JSON.parse(await res.text()) } catch { /* handled below */ }
+      if (!res.ok || data?.ok !== true) {
+        throw new Error(data?.error || 'Could not save your enquiry right now.')
+      }
+
+      form.reset()
+      setLine(null)
+      setProduct('')
+      setLinks(fallbackLinks)
+      setStatus('saved')
+    } catch (err) {
+      setLinks(fallbackLinks)
+      setErrorMsg(err?.message || 'Could not send right now. Please use Email or WhatsApp below.')
+      setStatus('error')
+    }
   }
 
   return (
@@ -41,32 +133,66 @@ export default function Contact() {
       </div>
       <section className="section">
         <div className="wrap contact">
-          <form onSubmit={submit} onChange={() => setDraft(null)}>
+          <form ref={formRef} onSubmit={submit} onChange={resetNotice}>
+            {/* Honeypot anti-spam trap (named to avoid browser/extension autofill) */}
+            <input
+              className="hp-field"
+              type="text"
+              name="_hp_check"
+              tabIndex={-1}
+              autoComplete="new-password"
+              data-lpignore="true"
+              data-1p-ignore="true"
+              data-bwignore="true"
+              aria-hidden="true"
+            />
             <div className="full chips" role="group" aria-label="Product line">
               <p>What are you looking for?</p>
               {categories.map((c) => <button type="button" key={c.id} aria-pressed={line === c.id} onClick={() => choose(c)}>{c.short}</button>)}
             </div>
-            <label>Your name<input name="name" required autoComplete="name" /></label>
-            <label>Company<input name="company" autoComplete="organization" /></label>
-            <label>Email<input name="email" type="email" required autoComplete="email" /></label>
+            <label>Your name<input name="name" required maxLength={120} autoComplete="name" /></label>
+            <label>Company<input name="company" maxLength={160} autoComplete="organization" /></label>
+            <label>Email<input name="email" type="email" required maxLength={180} autoComplete="email" /></label>
             <label>Product
-              <select ref={select} name="product" key={preset} defaultValue={preset || ''} required>
-                <option value="" disabled>Choose a product</option>
-                {allProducts.filter((p, i) => allProducts.indexOf(p) === i).map((p) => <option key={p}>{p}</option>)}
-                <option>Several products</option>
+              <select name="product" value={product} onChange={(e) => setProduct(e.target.value)} required>
+                <option value="" disabled>
+                  {activeCategory ? `Choose from ${activeCategory.short}` : 'Choose a product'}
+                </option>
+                {productOptions.map((p) => <option key={p} value={p}>{p}</option>)}
+                <option value="Several products">Several products</option>
               </select>
             </label>
-            <label>Quantity<input name="quantity" placeholder="e.g. 5 tonnes" /></label>
-            <label>Destination port or country<input name="destination" /></label>
-            <label className="full">Details<textarea name="message" rows="4" placeholder="Grade, size, packing, delivery date" required /></label>
-            <div className="full">
-              {draft ? (
+            <label>Quantity<input name="quantity" maxLength={100} placeholder="e.g. 5 tonnes" /></label>
+            <label>Destination port or country<input name="destination" maxLength={120} /></label>
+            <label className="full">Details<textarea name="message" rows="4" maxLength={2000} placeholder="Grade, size, packing, delivery date" required /></label>
+            <div className="full" aria-live="polite">
+              {status === 'saved' && (
+                <div className="ready ok" role="status">
+                  <p><strong>Thank you!</strong> Your enquiry has been saved. Our export desk will reply shortly.</p>
+                  {links && <a className="btn btn-outline" href={links.chat} target="_blank" rel="noreferrer">Also chat on WhatsApp</a>}
+                  <button type="button" className="btn btn-navy" onClick={sendAnother}>Send another enquiry</button>
+                </div>
+              )}
+              {status === 'error' && (
+                <div className="ready err" role="alert">
+                  <p>{errorMsg}</p>
+                  <button type="submit" className="btn btn-navy">Try again</button>
+                  {links && <a className="btn btn-outline" href={links.mail}>Send by email</a>}
+                  {links && <a className="btn btn-outline" href={links.chat} target="_blank" rel="noreferrer">Send on WhatsApp</a>}
+                </div>
+              )}
+              {status === 'draft' && links && (
                 <div className="ready" role="status">
                   <p>Your message is ready. Choose how to send it.</p>
-                  <a className="btn btn-navy" href={draft.mail}>Send by email</a>
-                  <a className="btn btn-outline" href={draft.chat} target="_blank" rel="noreferrer">Send on WhatsApp</a>
+                  <a className="btn btn-navy" href={links.mail}>Send by email</a>
+                  <a className="btn btn-outline" href={links.chat} target="_blank" rel="noreferrer">Send on WhatsApp</a>
                 </div>
-              ) : <button className="btn btn-navy">Prepare enquiry</button>}
+              )}
+              {(status === 'idle' || status === 'sending') && (
+                <button type="submit" className="btn btn-navy" disabled={status === 'sending'}>
+                  {status === 'sending' ? 'Sending enquiry…' : company.contactEndpoint ? 'Submit enquiry' : 'Prepare enquiry'}
+                </button>
+              )}
             </div>
           </form>
           <aside>

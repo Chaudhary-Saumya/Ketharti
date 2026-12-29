@@ -6,6 +6,8 @@ export const company = {
   whatsapp: '919998130623',
   address: ['At Sedrasan, Palanpur, B.K', 'Gujarat 385520', 'India'],
   hours: 'Monday to Saturday, 10:00 to 18:30 IST',
+  // Google Sheets Apps Script Web App URL (set VITE_CONTACT_SHEET_URL in .env / Vercel).
+  contactEndpoint: import.meta.env.VITE_CONTACT_SHEET_URL || '',
   // TODO: add real Instagram and LinkedIn profile URLs when ready.
   social: {
     whatsapp: 'https://wa.me/919998130623',
